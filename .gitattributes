@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.mazok -text
+*.png binary
+*.webp binary
+*.jpg binary
+*.mp4 binary
+*.woff binary

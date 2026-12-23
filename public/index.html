@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parties: hang out on your own server</title>
+  <meta name="description" content="Voice rooms, chat and screen sharing on a server that is yours. Free and open source.">
+  <meta name="theme-color" content="#090B0F">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://parties.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parties.app/">
+  <meta property="og:title" content="Parties: hang out on your own server">
+  <meta property="og:description" content="Voice rooms, chat and screen sharing on a server that is yours. Free and open source.">
+  <meta property="og:image" content="https://parties.app/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The window of Parties: friends in a voice room, one of them shares a game.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="media/touch-icon.png">
+  <link rel="preload" href="fonts/familjen-grotesk.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <div class="top">
+    <header class="header">
+      <a class="name" href="#main"><img src="media/mark.svg" width="34" height="34" alt="">Parties</a>
+      <nav class="links" aria-label="Page">
+        <a class="wide" href="#host">Host a server</a>
+        <a href="#get">Download</a>
+        <a href="https://github.com/emcifuntik/parties">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="intro">
+        <h1>Hang out on your own server.</h1>
+        <p>Voice rooms, chat and a big shared screen for you and your friends. On your computer and on your phone.</p>
+        <div class="actions">
+          <a class="button main" href="#get">Download Parties</a>
+          <a class="button" href="#host">Host a server</a>
+        </div>
+      </div>
+
+      <div class="devices">
+        <!-- With reduced motion no source matches, and the poster stays. Without script the browser's own controls do. -->
+        <video class="window" autoplay muted loop playsinline controls preload="metadata"
+               width="1600" height="1000" poster="media/parties-poster.webp"
+               aria-label="Parties on a computer: Otto shares a made-up driving game with his friends in the Living room, and the chat answers.">
+          <source src="media/parties.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+        </video>
+        <button class="pause" type="button" hidden>Pause the video</button>
+        <div class="phone">
+          <img src="media/phone-room.webp" width="640" height="1385" alt="The same room on a phone.">
+        </div>
+      </div>
+      <p class="state">Free for Windows and macOS. The server runs on Windows and Linux.</p>
+
+      <section class="stream inner">
+        <div class="beside">
+          <h2>Otto is live. You see every scratch.</h2>
+          <p>Everybody may share a screen or a window in 1440 lines at 60 frames. The server passes the picture on as it
+            came and never squeezes it again.</p>
+        </div>
+        <img src="media/stream.webp" srcset="media/stream-800.webp 800w, media/stream.webp 1600w"
+             sizes="(min-width: 1280px) 1200px, 92vw" width="1600" height="1000" loading="lazy"
+             alt="Otto's stream on the whole screen, with the volume and the controls under it.">
+      </section>
+
+      <section class="split inner">
+        <div class="words">
+          <h2>Nobody has to call anybody.</h2>
+          <p>You see who sits in which room, and you walk in. Keyboard noise and echo are filtered out, and each friend
+            has a volume of their own.</p>
+        </div>
+        <img src="media/room.webp" srcset="media/room-728.webp 728w, media/room.webp 1456w"
+             sizes="(min-width: 1000px) 728px, 92vw" width="1456" height="1077" loading="lazy"
+             alt="The rooms at the left, and the people of the Living room: Yeti is speaking, Otto shares a screen.">
+      </section>
+
+      <section class="phones inner">
+        <div class="words">
+          <h2>Start at the desk. Finish on the sofa.</h2>
+          <p>The phone gets the same rooms, the same chat and the same stream. Walk away from the computer and Otto comes
+            with you.</p>
+        </div>
+        <div class="pair">
+          <div class="phone"><img src="media/phone-room.webp" width="640" height="1385" loading="lazy"
+            alt="The room on a phone, with the stream on top."></div>
+          <div class="phone"><img src="media/phone-chat.webp" width="640" height="1385" loading="lazy"
+            alt="The chat on a phone."></div>
+        </div>
+      </section>
+
+      <section class="split chat inner">
+        <img src="media/chat.webp" width="1272" height="786" loading="lazy"
+             alt="A chat about a car that somebody has to bring back.">
+        <div class="words">
+          <h2>The chat keeps the evidence.</h2>
+          <p>Pictures, files, replies, reactions and pins. The search finds what Otto swears he never wrote.</p>
+        </div>
+      </section>
+
+      <section class="host inner" id="host">
+        <h2>One computer. One open port.</h2>
+        <dl class="steps">
+          <div><dt>Leave a computer on</dt><dd>Windows, Debian, Ubuntu or Fedora. The old one under the desk will do.</dd></div>
+          <div><dt>Open UDP 7800</dt><dd>Voice, chat, files and streams all go through it.</dd></div>
+          <div><dt>Send the join codes</dt><dd>One for each friend. A code works once and already knows the address.</dd></div>
+        </dl>
+        <p class="honest">You sign in with a key that stays with you: no e-mail, no phone number, no account with us. The
+          connection is encrypted. Whoever runs the server can read what is on it, so pick that friend well.</p>
+      </section>
+
+      <section class="get" id="get">
+        <div class="inner">
+          <h2>Download Parties</h2>
+          <div class="lists">
+            <div>
+              <h3>The application</h3>
+              <dl>
+                <div><dt>Windows</dt><dd><a id="windows" href="https://depot.parties.app/client/stable/latest/windows-x86_64"
+                  aria-label="Download for Windows">Download</a></dd></div>
+                <div><dt>macOS</dt>
+                  <dd><a href="https://depot.parties.app/client/stable/latest/macos-arm64"
+                    aria-label="Download for a Mac with Apple silicon">Apple silicon</a>
+                  <a href="https://depot.parties.app/client/stable/latest/macos-x86_64"
+                    aria-label="Download for a Mac with an Intel processor">Intel</a></dd></div>
+                <div><dt>iPhone</dt><dd>Coming soon</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h3>The server</h3>
+              <dl>
+                <div><dt>Windows</dt><dd><a href="https://github.com/emcifuntik/parties/releases"
+                  aria-label="Download the server for Windows">Download</a></dd></div>
+                <div><dt>Debian and Ubuntu</dt><dd><a href="https://github.com/emcifuntik/parties/releases"
+                  aria-label="Download the server for Debian and Ubuntu">Download</a></dd></div>
+                <div><dt>Fedora</dt><dd><a href="https://github.com/emcifuntik/parties/releases"
+                  aria-label="Download the server for Fedora">Download</a></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="inner">
+        <p>Free and open source under the MIT licence. The people and the game in the pictures are made up, and
+          the phone pictures are a preview.</p>
+        <a href="https://github.com/emcifuntik/parties">github.com/emcifuntik/parties</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
