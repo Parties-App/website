@@ -5,20 +5,45 @@ if (/Windows NT/.test(navigator.userAgent)) {
   first.textContent = "Download for Windows";
 }
 
-const video = document.querySelector("video.window");
+const video = document.querySelector(".window video");
 const button = document.querySelector(".pause");
 
-// With reduced motion the video has no source that matches, so there is nothing to pause.
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  video.controls = false;
-} else {
-  video.controls = false;
-  button.hidden = false;
-  button.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
-  const name = () => {
-    button.textContent = video.paused ? "Play the video" : "Pause the video";
-  };
-  video.addEventListener("play", name);
-  video.addEventListener("pause", name);
-  name();
+// What the visitor wants. Nothing moves by itself for those who asked for less motion or less data; the button still plays it.
+let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
+let ready = document.readyState === "complete";
+let inView = false;
+
+function update() {
+  button.textContent = wanted ? "Pause the video" : "Play the video";
+  if (wanted && ready && inView) {
+    video.play().catch((error) => {
+      // The browser refuses to start it, for example to save the battery. A pause during loading is no refusal.
+      if (error.name === "NotAllowedError") {
+        wanted = false;
+        update();
+      }
+    });
+  } else {
+    video.pause();
+  }
 }
+
+// The picture under the video has the description, and the button is the control.
+video.controls = false;
+video.setAttribute("aria-hidden", "true");
+button.hidden = false;
+button.addEventListener("click", () => {
+  wanted = !wanted;
+  ready = true;
+  update();
+});
+
+// The page comes first, then the video; and it rests while nobody can see it.
+addEventListener("load", () => {
+  ready = true;
+  update();
+});
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  update();
+}).observe(video);
