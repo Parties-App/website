@@ -75,18 +75,23 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
 
 ## Before it goes online
 
-- [ ] The channel `stable` of Depot has its first release. Depot answers since 2026-12-23, but until then the three links of
-      the application lead to an error.
-- [ ] The packages of the server are on the releases page of Parties. They come with the client, in one release, from
-      2.0.0-beta.2 on.
-- [ ] Captures of the real phone version take the place of `phone-room.webp` and `phone-chat.webp` (then run `film/pictures.py`), and the foot of the page
-      no longer calls them a preview.
-- [ ] The packages for Linux and Android are on the releases page too. Once Depot has them, their links can lead there.
-- [ ] iPhone: the `href` of `<a id="iphone">`, the public link of TestFlight, `https://testflight.apple.com/join/...`. "Deploy"
-      refuses without it. The App Store takes its place when Parties is there.
+- [x] The application comes from the channel `beta` of Depot: `/client/beta/latest/<system>` always leads to its newest
+      installer, so a release needs no change here.
+- [x] The packages of the server are on the releases page of Parties, in one release with the client. Depot has none.
+- [ ] Captures of the real phone version take the place of `phone-room.webp` and `phone-chat.webp` (then run
+      `film/pictures.py`), and the foot of the page no longer calls them a preview.
 - [ ] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
 - [ ] The three steps of "Put it online" are done.
+
+## When something comes out
+
+- **The first stable version:** in `public/index.html`, `beta` becomes `stable` in the three links of Depot, and "(Beta)" goes
+  from the heading over them.
+- **Linux, iPhone or Android:** its "Soon" in the list becomes a link: Linux and Android to their package, the iPhone to the
+  public link of TestFlight (`https://testflight.apple.com/join/...`), later the App Store. Add the site of a new link to
+  `host/downloads.mjs`. The line under the first buttons, the text over the phones, the two descriptions and
+  `operatingSystem` in the head name the systems, too.
 
 ## Licence
 
