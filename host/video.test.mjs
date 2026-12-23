@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import video, { part } from "./video.mjs";
+import { part, video } from "./video.mjs";
 
 const FILE = "0123456789";
 const env = {
@@ -11,7 +11,7 @@ const env = {
         : new Response("nothing here", { status: 404 }),
   },
 };
-const ask = (headers, name = "there.mp4") => video.fetch(new Request(`https://example.org/${name}`, { headers }), env);
+const ask = (headers, name = "there.mp4") => video(new Request(`https://example.org/${name}`, { headers }), env);
 
 test("a part of the file", async () => {
   // What Safari asks first.

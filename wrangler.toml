@@ -1,6 +1,6 @@
-# The website on Cloudflare: the files of public/ and a few lines of code for the video. There is no secret in here.
+# The website on Cloudflare: the files of public/ and a little code, for the videos and the downloads of the server. There is no secret in here.
 name = "parties-website"
-main = "host/video.mjs"
+main = "host/worker.mjs"
 compatibility_date = "2026-12-01"
 # The one address. A second one would be a copy of the site for search engines.
 workers_dev = false
@@ -13,4 +13,4 @@ directory = "public"
 binding = "FILES"
 not_found_handling = "404-page"
 # Everything else is answered without the code.
-run_worker_first = ["/media/*.mp4"]
+run_worker_first = ["/media/*.mp4", "/server/*"]

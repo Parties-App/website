@@ -68,8 +68,9 @@ Then, and after every change that should go out: Actions → **Deploy** → Run 
 refuses while a download of the page is missing, publishes, and looks at `parties.app` from outside. To go back to the
 version before: `npx wrangler login`, `npx wrangler rollback`, and take the commit back on `main`.
 
-- **The video** goes through `host/video.mjs`, because Cloudflare does not answer requests for a part of a static file, and
-  Safari plays no video without. Everything else is served without code.
+- **The code** is for two things, and everything else is served without it. The videos go through `host/video.mjs`, because
+  Cloudflare does not answer requests for a part of a static file, and Safari plays no video without. The downloads of the
+  server go through `host/server.mjs`, which looks up the newest release on GitHub, because the version is in the file names.
 - **Search engines** learn of the site sooner when `https://parties.app/sitemap.xml` is entered in Google Search Console and
   Bing Webmaster Tools, once it is online.
 
@@ -77,7 +78,8 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
 
 - [x] The application comes from the channel `beta` of Depot: `/client/beta/latest/<system>` always leads to its newest
       installer, so a release needs no change here.
-- [x] The packages of the server are on the releases page of Parties, in one release with the client. Depot has none.
+- [x] The packages of the server are in the releases of Parties, with the client; Depot has none. `host/server.mjs` leads
+      `/server/beta/latest/<package>` to the newest one, so a release needs no change here either.
 - [ ] Captures of the real phone version take the place of `phone-room.webp` and `phone-chat.webp` (then run
       `film/pictures.py`), and the foot of the page no longer calls them a preview.
 - [ ] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
@@ -86,8 +88,8 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
 
 ## When something comes out
 
-- **The first stable version:** in `public/index.html`, `beta` becomes `stable` in the three links of Depot, and "(Beta)" goes
-  from the heading over them.
+- **The first stable version:** in `public/index.html`, `beta` becomes `stable` in the links of Depot and of `/server/`, and
+  "(Beta)" goes from the heading over them.
 - **Linux, iPhone or Android:** its "Soon" in the list becomes a link: Linux and Android to their package, the iPhone to the
   public link of TestFlight (`https://testflight.apple.com/join/...`), later the App Store. Add the site of a new link to
   `host/downloads.mjs`. The line under the first buttons, the text over the phones, the two descriptions and

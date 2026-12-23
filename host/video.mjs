@@ -16,33 +16,32 @@ export function part(header, size) {
   return from <= to ? [from, to] : false;
 }
 
-export default {
-  async fetch(request, env) {
-    const asked = request.headers.get("Range");
-    const file = await env.FILES.fetch(request);
-    if (file.status !== 200) {
-      return file;
-    }
-    const headers = new Headers(file.headers);
-    headers.set("Accept-Ranges", "bytes");
-    // The visitor holds a part of another version of the file: then it has to be the whole new one.
-    const held = request.headers.get("If-Range");
-    if (!asked || request.method !== "GET" || (held && held !== headers.get("ETag"))) {
-      return new Response(file.body, { status: 200, headers });
-    }
-    const bytes = await file.arrayBuffer();
-    const range = part(asked, bytes.byteLength);
-    if (range === null) {
-      return new Response(bytes, { status: 200, headers });
-    }
-    if (range === false) {
-      headers.set("Content-Range", `bytes */${bytes.byteLength}`);
-      headers.delete("Content-Length");
-      return new Response(null, { status: 416, headers });
-    }
-    const [from, to] = range;
-    headers.set("Content-Range", `bytes ${from}-${to}/${bytes.byteLength}`);
-    headers.set("Content-Length", String(to - from + 1));
-    return new Response(bytes.slice(from, to + 1), { status: 206, headers });
-  },
-};
+/** The video asked for, or the part of it. */
+export async function video(request, env) {
+  const asked = request.headers.get("Range");
+  const file = await env.FILES.fetch(request);
+  if (file.status !== 200) {
+    return file;
+  }
+  const headers = new Headers(file.headers);
+  headers.set("Accept-Ranges", "bytes");
+  // The visitor holds a part of another version of the file: then it has to be the whole new one.
+  const held = request.headers.get("If-Range");
+  if (!asked || request.method !== "GET" || (held && held !== headers.get("ETag"))) {
+    return new Response(file.body, { status: 200, headers });
+  }
+  const bytes = await file.arrayBuffer();
+  const range = part(asked, bytes.byteLength);
+  if (range === null) {
+    return new Response(bytes, { status: 200, headers });
+  }
+  if (range === false) {
+    headers.set("Content-Range", `bytes */${bytes.byteLength}`);
+    headers.delete("Content-Length");
+    return new Response(null, { status: 416, headers });
+  }
+  const [from, to] = range;
+  headers.set("Content-Range", `bytes ${from}-${to}/${bytes.byteLength}`);
+  headers.set("Content-Length", String(to - from + 1));
+  return new Response(bytes.slice(from, to + 1), { status: 206, headers });
+}
