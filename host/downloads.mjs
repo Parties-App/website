@@ -14,7 +14,7 @@ function say(there, right, wrong) {
 for (const [, id] of page.matchAll(/<a id="([a-z]+)">/g)) {
   say(false, "", `The download for ${id} has no link in public/index.html yet`);
 }
-const sites = /href="(https:\/\/(?:depot\.parties\.app|github\.com|apps\.apple\.com|play\.google\.com)\/[^"]+)"/g;
+const sites = /href="(https:\/\/(?:depot\.parties\.app|github\.com|testflight\.apple\.com|apps\.apple\.com|play\.google\.com)\/[^"]+)"/g;
 for (const link of new Set([...page.matchAll(sites)].map((found) => found[1]))) {
   // Depot answers with the way to the package, which need not be downloaded.
   const answer = await get(link);

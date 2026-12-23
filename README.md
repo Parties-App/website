@@ -82,7 +82,8 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
 - [ ] Captures of the real phone version take the place of `phone-room.webp` and `phone-chat.webp` (then run `film/pictures.py`), and the foot of the page
       no longer calls them a preview.
 - [ ] The packages for Linux and Android are on the releases page too. Once Depot has them, their links can lead there.
-- [ ] iPhone: the `href` of `<a id="iphone">`, the page of Parties in the App Store. "Deploy" refuses without it.
+- [ ] iPhone: the `href` of `<a id="iphone">`, the public link of TestFlight, `https://testflight.apple.com/join/...`. "Deploy"
+      refuses without it. The App Store takes its place when Parties is there.
 - [ ] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
 - [ ] The three steps of "Put it online" are done.
