@@ -1,8 +1,18 @@
 // The page works without this file: then the video has the browser's own controls, and the first button leads to the list.
-if (/Windows NT/.test(navigator.userAgent)) {
+const SYSTEMS = [
+  // The name in what the browser says of itself, the link in the list, and the name for people. Android also says "Linux".
+  [/Windows NT/, "#windows", "Windows"],
+  [/iPhone/, "#iphone", "iPhone"],
+  [/Android/, "#android", "Android"],
+  [/Linux/, "#linux", "Linux"],
+];
+// A Mac does not say which processor it has, so it goes to the list with both.
+const [, id, name] = SYSTEMS.find(([sign]) => sign.test(navigator.userAgent)) ?? [];
+const link = id && document.querySelector(id);
+if (link?.href) {
   const first = document.querySelector(".button.main");
-  first.href = document.querySelector("#windows").href;
-  first.textContent = "Download for Windows";
+  first.href = link.href;
+  first.textContent = `Download for ${name}`;
 }
 
 const video = document.querySelector(".window video");

@@ -146,7 +146,8 @@ section.inner { margin-bottom: var(--gap); }
 .lists dt { color: var(--text); font-size: 1.25rem; font-weight: 500; }
 .lists dd { display: flex; gap: 20px; }
 .lists a { position: relative; color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-.lists a:hover { color: #b2e7ff; }
+.lists a:not([href]) { color: inherit; font-weight: 400; text-decoration: none; }
+.lists a[href]:hover { color: #b2e7ff; }
 /* The whole height of the row takes the finger. */
 .lists a::after { content: ""; position: absolute; inset: -16px -8px; }
 

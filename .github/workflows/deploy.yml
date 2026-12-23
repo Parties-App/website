@@ -61,6 +61,8 @@ jobs:
           fi
       - name: The downloads
         if: ${{ !inputs.without_downloads }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: node host/downloads.mjs
       - name: Deploy
         timeout-minutes: 10

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Parties: self-hosted voice chat and screen sharing</title>
-  <meta name="description" content="Voice rooms, chat and sharp screen sharing on a server of your own. Free and open source. No e-mail, no phone number.">
+  <meta name="description" content="Voice rooms, chat and sharp screen sharing on a server of your own. Free and open source, for Windows, macOS, Linux, iPhone and Android.">
   <meta name="theme-color" content="#090B0F">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://parties.app/">
@@ -53,9 +53,9 @@
         "@id": "https://parties.app/#app",
         "name": "Parties",
         "url": "https://parties.app/",
-        "description": "Voice rooms, chat and sharp screen sharing on a server of your own. Free and open source. No e-mail, no phone number.",
+        "description": "Voice rooms, chat and sharp screen sharing on a server of your own. Free and open source, for Windows, macOS, Linux, iPhone and Android.",
         "applicationCategory": "CommunicationApplication",
-        "operatingSystem": "Windows, macOS",
+        "operatingSystem": "Windows, macOS, Linux, iOS, Android",
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
@@ -137,7 +137,7 @@
           </picture>
         </div>
       </div>
-      <p class="state">Free for Windows and macOS. The server runs on Windows and Linux.</p>
+      <p class="state">Free for Windows, macOS, Linux, iPhone and Android. The server runs on Windows and Linux.</p>
 
       <section class="stream inner">
         <div class="beside">
@@ -174,8 +174,8 @@
       <section class="phones inner">
         <div class="words">
           <h2>Start at the desk. Finish on the sofa.</h2>
-          <p>The phone gets the same rooms, the same chat and the same stream. Walk away from the computer and Otto comes
-            with you.</p>
+          <p>iPhone and Android get the same rooms, the same chat and the same stream. Walk away from the computer and Otto
+            comes with you.</p>
         </div>
         <div class="pair">
           <div class="phone"><picture>
@@ -224,7 +224,12 @@
                     aria-label="Download for a Mac with Apple silicon">Apple silicon</a>
                   <a href="https://depot.parties.app/client/stable/latest/macos-x86_64"
                     aria-label="Download for a Mac with an Intel processor">Intel</a></dd></div>
-                <div><dt>iPhone</dt><dd>Coming soon</dd></div>
+                <div><dt>Linux</dt><dd><a id="linux" href="https://github.com/Parties-App/parties/releases"
+                  aria-label="Download for Linux">Download</a></dd></div>
+                <!-- It becomes a link when Parties has its page in the App Store: give it the href. Until then "Deploy" refuses. -->
+                <div><dt>iPhone</dt><dd><a id="iphone">App Store</a></dd></div>
+                <div><dt>Android</dt><dd><a id="android" href="https://github.com/Parties-App/parties/releases"
+                  aria-label="Download for Android">Download</a></dd></div>
               </dl>
             </div>
             <div>

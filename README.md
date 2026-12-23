@@ -24,10 +24,9 @@ The design comes first: change it in Mazok, at 1440 and 390 wide, then the page,
 build. With [Node](https://nodejs.org) 24, `npm ci` and `npm run check` do what GitHub does on every change.
 
 - **Downloads.** The links of the application lead to Depot, `https://depot.parties.app/client/stable/latest/<system>`,
-  which always answers with the newest release, so they stay as they are from one version to the next. The links of the
-  server lead to the releases on GitHub, and "Host a server" to
-  `docs/self-hosting.md` of Parties. On Windows the script lets the first button download at once; everywhere else it
-  leads to the list.
+  which always answers with the newest release, so they stay as they are from one version to the next. Linux, Android and
+  the server lead to the releases on GitHub, "Host a server" to `docs/self-hosting.md` of Parties. The script gives the first
+  button the link of the visitor's own system; on a Mac, which does not tell its processor, it leads to the list.
 - **Without the script** the page is whole, and the video has the browser's own controls. **With reduced motion**, or when the
   visitor saves data, nothing moves until they press "Play the video".
 - **Pictures.** Replace the WebP without a number in its name, then `python film/pictures.py public/media` makes the smaller
@@ -82,7 +81,8 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
       2.0.0-beta.2 on.
 - [ ] Captures of the real phone version take the place of `phone-room.webp` and `phone-chat.webp` (then run `film/pictures.py`), and the foot of the page
       no longer calls them a preview.
-- [ ] iPhone: a link in place of "Coming soon", when there is one.
+- [ ] The packages for Linux and Android are on the releases page too. Once Depot has them, their links can lead there.
+- [ ] iPhone: the `href` of `<a id="iphone">`, the page of Parties in the App Store. "Deploy" refuses without it.
 - [ ] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
 - [ ] The three steps of "Put it online" are done.
