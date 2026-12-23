@@ -1,6 +1,6 @@
 # The website of Parties
 
-The page at `parties.app`: one static page that shows [Parties](https://github.com/emcifuntik/parties) and hands out
+The page at `parties.app`: one static page that shows [Parties](https://github.com/Parties-App/parties) and hands out
 the downloads. HTML, one style sheet, one font and a short script. It asks no other server for anything.
 
 | Folder | What is in it |
@@ -38,7 +38,8 @@ build.
 
 ## Before it goes online
 
-- [ ] Depot answers, and the channel `stable` has a release: the three links of the application.
+- [ ] The channel `stable` of Depot has its first release. Depot answers since 2026-12-23, but until then the three links of
+      the application lead to an error.
 - [ ] The packages of the server are on the releases page of Parties. Its workflow builds them and publishes them nowhere yet.
 - [ ] Captures of the real phone version take the place of `phone-room.webp` and `phone-chat.webp`, and the foot of the page
       no longer calls them a preview.
