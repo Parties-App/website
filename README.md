@@ -7,6 +7,7 @@ the downloads. HTML, one style sheet, one font and a short script. It asks no ot
 |---|---|
 | `public/` | What is published, and nothing else |
 | `design/` | The design, in Mazok: `parties-site.mazok`. The directions that were not taken are in `directions.mazok` and `directions/` |
+| `host/` | The few lines that serve the video at Cloudflare, and the looks at the site before and after it is published |
 | `film/` | What the made-up game, the faces, the phone pictures and the cut of the video were made with |
 
 ## Look at it
@@ -20,7 +21,7 @@ python -m http.server 8000 --directory public
 ## Change it
 
 The design comes first: change it in Mazok, at 1440 and 390 wide, then the page, and compare the two. There is nothing to
-build.
+build. With [Node](https://nodejs.org) 24, `npm ci` and `npm run check` do what GitHub does on every change.
 
 - **Downloads.** The links of the application lead to Depot, `https://depot.parties.app/client/stable/latest/<system>`,
   which always answers with the newest release, so they stay as they are from one version to the next. The links of the
@@ -49,6 +50,30 @@ build.
   the video again.
 - **The phone pictures are drawings** (`film/phone/`), not captures.
 
+## Put it online
+
+The site is a Worker of Cloudflare, `wrangler.toml`, in the account that has the domain `parties.app`. `npm run dev` shows it
+as Cloudflare will, without sending anything there.
+
+Once, by hand:
+
+1. **The token.** At Cloudflare: My Profile → API Tokens → Create Token → the template "Edit Cloudflare Workers", for the one
+   account and the one zone `parties.app`. A token of its own for the website can be taken back without stopping Depot.
+2. **The environment.** At GitHub, in this repository: Settings → Environments → New environment, `cloudflare`, with exactly
+   this name. "Deployment branches and tags": "Selected branches and tags", `main` alone. Its secrets:
+   `CLOUDFLARE_API_TOKEN`, and `CLOUDFLARE_ACCOUNT_ID`, which the dashboard shows under Workers & Pages.
+3. **The domain.** Under DNS there must be no record of the name `parties.app` itself of the type A, AAAA or CNAME: the
+   deployment makes one, and in a workflow it replaces an old one without asking.
+
+Then, and after every change that should go out: Actions → **Deploy** → Run workflow, on `main`. The run checks the site,
+refuses while a download of the page is missing, publishes, and looks at `parties.app` from outside. To go back to the
+version before: `npx wrangler login`, `npx wrangler rollback`, and take the commit back on `main`.
+
+- **The video** goes through `host/video.mjs`, because Cloudflare does not answer requests for a part of a static file, and
+  Safari plays no video without. Everything else is served without code.
+- **Search engines** learn of the site sooner when `https://parties.app/sitemap.xml` is entered in Google Search Console and
+  Bing Webmaster Tools, once it is online.
+
 ## Before it goes online
 
 - [ ] The channel `stable` of Depot has its first release. Depot answers since 2026-12-23, but until then the three links of
@@ -60,7 +85,7 @@ build.
 - [ ] iPhone: a link in place of "Coming soon", when there is one.
 - [ ] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
-- [ ] The host serves `404.html` with the status 404, and the headers of `_headers`.
+- [ ] The three steps of "Put it online" are done.
 
 ## Licence
 

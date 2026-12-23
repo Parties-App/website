@@ -1,0 +1,35 @@
+name: Checks
+
+# The website on every change. deploy.yml does the same before it publishes. Nothing goes to Cloudflare from here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+  WRANGLER_HIDE_BANNER: "true"
+  CLOUDFLARE_CF_FETCH_ENABLED: "false"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - name: The site in the local runtime of Cloudflare
+        run: |
+          npx wrangler dev --port 8787 > "$RUNNER_TEMP/log" 2>&1 &
+          node host/look.mjs http://127.0.0.1:8787 1 || { cat "$RUNNER_TEMP/log"; exit 1; }
