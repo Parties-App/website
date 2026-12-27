@@ -8,7 +8,7 @@ const pages = (await readdir(folder)).filter((name) => name.endsWith(".html"));
 for (const name of pages) {
   test(`${name} has no gap left to fill in`, async () => {
     const text = await readFile(new URL(name, folder), "utf8");
-    // The policy is written with [PUBLISHER], [CONTACT] and [DATE] until the owner names them.
+    // The policy has [DATE] until the day it goes online.
     assert.deepEqual(text.match(/\[[A-Z][A-Z ]+\]/g) ?? [], []);
   });
 }

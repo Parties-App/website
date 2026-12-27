@@ -152,7 +152,7 @@ section.inner { margin-bottom: var(--gap); }
 
 .footer { padding: 44px 0 36px; font-size: 1rem; line-height: 1.5rem; }
 .footer .inner { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.footer p { max-width: 640px; }
+.footer p { max-width: 560px; }
 .footer a { padding: 10px 0; color: var(--accent); font-size: 1.0625rem; font-weight: 500; text-decoration: underline;
   text-underline-offset: 3px; }
 .footer a:hover { color: #b2e7ff; }
