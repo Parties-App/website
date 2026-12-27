@@ -85,11 +85,11 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
       `/server/beta/latest/<package>` to the newest one, so a release needs no change here either.
 - [ ] Captures of the real phone version take the place of `phone-room.webp` and `phone-chat.webp` (then run
       `film/pictures.py`), and the foot of the page no longer calls them a preview.
-- [ ] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
+- [x] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
 - [ ] `support@parties.app`, in the foot and in the privacy policy, receives mail: tried by sending one.
-- [ ] After that, the privacy policy has the day it goes online in place of `[DATE]`, here and in Parties.
-- [ ] The three steps of "Put it online" are done.
+- [ ] The privacy policy has the day it goes online, here and in Parties. It has 27 December 2026: change it if it is another.
+- [x] The three steps of "Put it online" are done.
 
 ## When something comes out
 
