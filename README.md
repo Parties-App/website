@@ -88,7 +88,7 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
 - [x] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
 - [ ] `support@parties.app`, in the foot and in the privacy policy, receives mail: tried by sending one.
-- [ ] The privacy policy has the day it goes online, here and in Parties. It has 27 December 2026: change it if it is another.
+- [x] The privacy policy has the day it went online: 27 December 2026.
 - [x] The three steps of "Put it online" are done.
 
 ## When something comes out
