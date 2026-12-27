@@ -87,7 +87,7 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
       `film/pictures.py`), and the foot of the page no longer calls them a preview.
 - [x] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
-- [ ] `support@parties.app`, in the foot and in the privacy policy, receives mail: tried by sending one.
+- [x] `support@parties.app`, in the foot and in the privacy policy, receives mail: a test mail arrived on 27 December 2026.
 - [x] The privacy policy has the day it went online: 27 December 2026.
 - [x] The three steps of "Put it online" are done.
 
