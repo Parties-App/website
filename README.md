@@ -42,8 +42,9 @@ build. With [Node](https://nodejs.org) 24, `npm ci` and `npm run check` do what 
 - **Everybody can use it:** the goal is WCAG 2.2, level AA. Keep a description on every picture, the pause button of the video,
   a contrast of 4.5 to 1 for text on the washes, and the page usable at 320 pixels and by keyboard alone.
 - **The privacy policy**, `public/privacy.html`, says what `docs/app-store/privacy-policy.md` of Parties says, which is the
-  source: change it there first, then here, with the new date on both and in `sitemap.xml`. A gap such as `[DATE]` fails the
-  checks, so a page with one cannot be deployed.
+  source: change it there first, then here, with the new date on both and in `sitemap.xml`. The source has `[NAME]`
+  where the page names the publisher, because Parties keeps names of people out of its repository. A gap like that on a page
+  fails the checks, so it cannot be deployed.
 - **The mark** is the one in the title bar of the window: "confetti" of Phosphor Icons (MIT), on the accent of the light
   Night. The colours of the page are those of the same light.
 - **The window** in the video and the pictures is the real one, `crates/parties-ui/examples/glass_shell.rs` of Parties, with
