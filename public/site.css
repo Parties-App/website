@@ -156,6 +156,8 @@ section.inner { margin-bottom: var(--gap); }
 .footer a { padding: 10px 0; color: var(--accent); font-size: 1.0625rem; font-weight: 500; text-decoration: underline;
   text-underline-offset: 3px; }
 .footer a:hover { color: #b2e7ff; }
+.ways { display: flex; flex-wrap: wrap; column-gap: 28px; }
+.ways a { white-space: nowrap; }
 
 /* The same washes from below, for the last section and the foot together. */
 .top::after {
@@ -222,6 +224,25 @@ section.inner { margin-bottom: var(--gap); }
   html { scroll-behavior: auto; }
 }
 
-/* The page for a wrong address: one screen, without the wash from below. */
-.lost { min-height: 100vh; }
-.lost::after { display: none; }
+/* The page for a wrong address and the one to read: without the wash from below. */
+.lost, .plain { min-height: 100vh; }
+.lost::after, .plain::after { display: none; }
+
+/* A page to read: one column of about 75 letters, under the name in the header. */
+.policy { max-width: calc(720px + 2 * var(--side)); margin-inline: auto; padding: 36px var(--side) 88px; }
+.policy h1 { padding-bottom: 28px; font-size: 2.75rem; line-height: 1; }
+.policy h2 { padding: 44px 0 12px; font-size: 1.625rem; line-height: 2rem; letter-spacing: -.02em; }
+.policy p + p, .policy ul + p { margin-top: 14px; }
+.policy ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding-left: 22px; }
+.policy p + ul { margin-top: 10px; }
+.policy li::marker { color: var(--muted); }
+.policy strong { color: var(--text); font-weight: 600; }
+.policy a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.policy a:hover { color: #b2e7ff; }
+.policy .date { color: var(--muted); }
+
+@media (min-width: 62.5em) {
+  .policy { padding-top: 64px; padding-bottom: 140px; font-size: 1.1875rem; line-height: 1.875rem; }
+  .policy h1 { font-size: 4rem; }
+  .policy h2 { padding-top: 56px; font-size: 1.875rem; line-height: 2.25rem; }
+}

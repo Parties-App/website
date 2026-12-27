@@ -23,6 +23,9 @@ async function look() {
   hold(lost.status === 404, `A wrong address answers ${lost.status} instead of 404`);
   hold((await lost.text()).includes("This room is empty"), "A wrong address does not show 404.html");
 
+  const policy = await ask("/privacy");
+  hold(policy.status === 200 && (await policy.text()).includes("<h1>Privacy policy</h1>"), "The privacy policy is missing");
+
   const server = await ask("/server/beta/latest/windows-x86_64");
   const way = server.headers.get("Location");
   hold(server.status === 302 && way?.startsWith("https://github.com/"), "The downloads of the server lead nowhere");

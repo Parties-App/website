@@ -41,6 +41,9 @@ build. With [Node](https://nodejs.org) 24, `npm ci` and `npm run check` do what 
   Cloudflare or Netlify; another host needs them in its own form.
 - **Everybody can use it:** the goal is WCAG 2.2, level AA. Keep a description on every picture, the pause button of the video,
   a contrast of 4.5 to 1 for text on the washes, and the page usable at 320 pixels and by keyboard alone.
+- **The privacy policy**, `public/privacy.html`, says what `docs/app-store/privacy-policy.md` of Parties says, which is the
+  source: change it there first, then here, with the new date on both and in `sitemap.xml`. A gap such as `[CONTACT]` fails the
+  checks, so a page with one cannot be deployed.
 - **The mark** is the one in the title bar of the window: "confetti" of Phosphor Icons (MIT), on the accent of the light
   Night. The colours of the page are those of the same light.
 - **The window** in the video and the pictures is the real one, `crates/parties-ui/examples/glass_shell.rs` of Parties, with
@@ -84,6 +87,7 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
       `film/pictures.py`), and the foot of the page no longer calls them a preview.
 - [ ] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
+- [ ] The privacy policy has its publisher, its contact and its date in place of the gaps.
 - [ ] The three steps of "Put it online" are done.
 
 ## When something comes out
@@ -94,6 +98,8 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
   public link of TestFlight (`https://testflight.apple.com/join/...`), later the App Store. Add the site of a new link to
   `host/downloads.mjs`. The line under the first buttons, the text over the phones, the two descriptions and
   `operatingSystem` in the head name the systems, too.
+- **Reports in the application:** the section "Reports" of the privacy policy, which is in the source and not on the page yet,
+  goes before "Microphone, camera, photos and notifications".
 
 ## Licence
 
