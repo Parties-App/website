@@ -45,7 +45,9 @@
       <ul>
         <li>your name, your picture if you chose one, and the public part of your key;</li>
         <li>the messages, reactions and files you send, until they are deleted or the server's own limits remove them;</li>
-        <li>your roles, and a log of what its moderators and administrators did;</li>
+        <li>how far you have read each channel;</li>
+        <li>when you joined, with whose invitation, and when you were last there;</li>
+        <li>your roles, whether you were muted, and a log of what its moderators and administrators did;</li>
         <li>your network address while you are connected, as every service on the internet does.</li>
       </ul>
       <p>Voice, cameras and shared screens go through the server to the people in the room. The server passes them on and
@@ -53,17 +55,19 @@
       <p>The connection is encrypted. The server itself can read the messages it keeps, so join servers of people you trust.
         For questions about what a server keeps, ask the person who runs it.</p>
       <h2>Microphone, camera, photos and notifications</h2>
-      <p>Parties asks before it uses them, and you can take the permission back in the settings of your device. The
-        microphone is used while you are in a voice room or try it out in the settings, and the camera while you look at its
-        preview or have turned it on. Noise suppression works on your device. Parties sees only the photos and files you
-        choose. Notifications are made on the device.</p>
+      <p>On phones and on a Mac the system asks you before Parties can use them, and you can take the permission back in the
+        settings of your device. The microphone is used while you are in a voice room or try it out in the settings, and the
+        camera while you look at its preview or have turned it on. Noise suppression works on your device. Parties sees only
+        the photos and files you choose. Notifications are made on the device.</p>
       <h2>What comes to us</h2>
       <ul>
-        <li><strong>Crash reports.</strong> Parties for Windows, macOS and Linux sends us a report when it fails, unless you
-          turn that off in the settings under "Send crash reports". It has the version of Parties and of the system, the kind
-          of processor, the name and driver of the graphics card, and the place in the program that failed. It has no
-          messages, no names, no contents of the memory and nothing that identifies you or your installation. The service
-          Sentry receives these reports for us. Parties for iPhone and Android sends none.</li>
+        <li><strong>Crash reports.</strong> Parties for Windows, macOS and Linux sends us a report when it crashes or a part
+          of it fails, unless you turn that off in the settings under "Send crash reports". It has the version of Parties and
+          of the system, the kind of processor, the name and driver of the graphics card, and the place in the program that
+          failed. It has no messages, no names, no contents of the memory and no number that stands for you or your
+          installation. The service Sentry receives these reports for us. Like every service on the internet it sees the
+          network address they come from; we ask it not to write that into the report. Whoever runs a server of Parties can
+          turn on such reports for the server; they are off otherwise. Parties for iPhone and Android sends none.</li>
         <li><strong>Updates and downloads.</strong> Parties for Windows and macOS asks depot.parties.app for a new version.
           That service and this website run at Cloudflare, which sees your network address when you connect, as every service
           on the internet does. Some downloads come from GitHub.</li>
@@ -76,10 +80,12 @@
       <h2>Deleting</h2>
       <ul>
         <li><strong>From a server:</strong> leave the party in the application. The server then deletes your membership with
-          your key, your picture and your roles. Messages you wrote stay with the name you had, so that others can still read
-          the conversation; delete them before you leave, or ask the person who runs the server.</li>
+          your keys, your picture and your roles. What you wrote stays with the name you had, so that others can still read
+          the conversation: messages with their files, and reactions. Delete them before you leave, or ask the person who
+          runs the server. The log of what moderators and administrators did keeps its entries too, and if you were banned,
+          the ban keeps the public part of your key.</li>
         <li><strong>From your device:</strong> delete the application. iOS may keep the entry with the key in the keychain of
-          the device; it leaves the device with no backup, and nobody else can read it.</li>
+          the device. No other device can take it from a backup.</li>
       </ul>
       <h2>Your rights</h2>
       <p>You may ask what we have about you, and have it corrected or deleted. As we have no accounts, this is usually only
