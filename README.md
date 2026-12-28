@@ -100,8 +100,6 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
   public link of TestFlight (`https://testflight.apple.com/join/...`), later the App Store. Add the site of a new link to
   `host/downloads.mjs`. The line under the first buttons, the text over the phones, the two descriptions and
   `operatingSystem` in the head name the systems, too.
-- **Reports in the application:** the section "Reports" of the privacy policy, which is in the source and not on the page yet,
-  goes before "Microphone, camera, photos and notifications".
 
 ## Licence
 
