@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- A screen of the application under the bar of an iPhone, 1092 by 2374: screen.html#room.webp,21:21 and
+     screen.html#chat.webp,21:24. The clock needs the font Inter, which Parties has in crates/parties-ui/fonts. -->
+<meta charset="utf-8">
+<title>A screen of the phone</title>
+<style>
+  body { position: relative; width: 1092px; height: 2374px; margin: 0; overflow: hidden; }
+  img { position: absolute; left: 0; top: 0; width: 1092px; }
+  p { position: absolute; left: 118px; top: 53px; margin: 0; color: #f4f4f6; font: 600 48px/1.2 Inter, sans-serif; }
+</style>
+<img id="screen" alt=""><img src="status.svg" alt=""><p></p>
+<script>
+  const [screen, clock] = location.hash.slice(1).split(",");
+  document.querySelector("#screen").src = screen;
+  document.querySelector("p").textContent = clock;
+</script>

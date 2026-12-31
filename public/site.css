@@ -118,6 +118,7 @@ section.inner { margin-bottom: var(--gap); }
 .stream img, .split img { width: 100%; border-radius: 16px; }
 .split { display: flex; flex-direction: column; gap: 28px; }
 .words { display: flex; flex-direction: column; gap: 14px; }
+.words .button { align-self: flex-start; margin-top: 6px; }
 
 .phones > .words, .phones > .pair { position: relative; }
 .phones { position: relative; display: flex; flex-direction: column; gap: 32px; padding: 32px 40px; }

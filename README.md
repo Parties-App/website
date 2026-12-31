@@ -27,6 +27,8 @@ build. With [Node](https://nodejs.org) 24, `npm ci` and `npm run check` do what 
   which always answers with the newest release, so they stay as they are from one version to the next. Linux, Android and
   the server lead to the releases on GitHub, "Host a server" to `docs/self-hosting.md` of Parties. The script gives the first
   button the link of the visitor's own system; on a Mac, which does not tell its processor, it leads to the list.
+- **The iPhone** has been in the App Store since 30 December 2026. The link names no country, so that the store opens the
+  visitor's own. The application is not in the store of France yet, and it needs iOS 26.
 - **Without the script** the page is whole, and the video has the browser's own controls. **With reduced motion**, or when the
   visitor saves data, nothing moves until they press "Play the video".
 - **Pictures.** Replace the WebP without a number in its name, then `python film/pictures.py public/media` makes the smaller
@@ -51,7 +53,9 @@ build. With [Node](https://nodejs.org) 24, `npm ci` and `npm run check` do what 
   made-up people and a made-up game. The video was recorded frame by frame, and `film/cut.py` drew the pointer. The change to the
   example that directs the recording is not here, nor are the frames and the font of the game, so `film/` alone does not make
   the video again.
-- **The phone pictures are drawings** (`film/phone/`), not captures.
+- **The phone pictures are the real screens**, those of the pictures in the App Store: `room.webp` and `chat.webp` in
+  `film/phone/` were drawn by the example `phone_shell` of Parties, and `screen.html` there puts the clock and the bar of
+  the phone over them. When the screens change, take new ones.
 
 ## Put it online
 
@@ -84,8 +88,7 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
       installer, so a release needs no change here.
 - [x] The packages of the server are in the releases of Parties, with the client; Depot has none. `host/server.mjs` leads
       `/server/beta/latest/<package>` to the newest one, so a release needs no change here either.
-- [ ] Captures of the real phone version take the place of `phone-room.webp` and `phone-chat.webp` (then run
-      `film/pictures.py`), and the foot of the page no longer calls them a preview.
+- [x] The phone pictures are the real screens, and the foot of the page no longer calls them a preview.
 - [x] The address is `parties.app`; if not, change `canonical`, the `og:` lines and the JSON-LD
       in the head of the page, `robots.txt` and `sitemap.xml`.
 - [x] `support@parties.app`, in the foot and in the privacy policy, receives mail: a test mail arrived on 27 December 2026.
@@ -96,8 +99,7 @@ version before: `npx wrangler login`, `npx wrangler rollback`, and take the comm
 
 - **The first stable version:** in `public/index.html`, `beta` becomes `stable` in the links of Depot and of `/server/`, and
   "(Beta)" goes from the heading over them.
-- **Linux, iPhone or Android:** its "Soon" in the list becomes a link: Linux and Android to their package, the iPhone to the
-  public link of TestFlight (`https://testflight.apple.com/join/...`), later the App Store. Add the site of a new link to
+- **Linux or Android:** its "Soon" in the list becomes a link to its package. Add the site of a new link to
   `host/downloads.mjs`. The line under the first buttons, the text over the phones, the two descriptions and
   `operatingSystem` in the head name the systems, too.
 

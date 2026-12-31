@@ -18,6 +18,12 @@ for (const link of links(/href="(https:\/\/(?:depot\.parties\.app|github\.com)\/
   await answer.body?.cancel();
   say(answer.status === 200 || answer.status === 302, link, `${link} answers ${answer.status}: a button would lead nowhere`);
 }
+for (const link of links(/href="(https:\/\/apps\.apple\.com\/[^"]+)"/g)) {
+  // Apple leads to the page of a country first, and answers 404 when the application is not there.
+  const answer = await fetch(link, { signal: AbortSignal.timeout(20_000) });
+  await answer.body?.cancel();
+  say(answer.status === 200, link, `${link} answers ${answer.status}: the application is not in the App Store`);
+}
 for (const link of links(/href="(\/server\/[^"]+)"/g)) {
   const way = (await server(link))?.headers.get("Location");
   say(way && way !== RELEASES, `${link}, ${way}`, `${link} finds no package in the newest releases on GitHub`);

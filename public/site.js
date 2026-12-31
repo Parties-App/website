@@ -1,9 +1,13 @@
 // The page works without this file: then the video has the browser's own controls, and the first button leads to the list.
 // A Mac does not say which processor it has, so it goes to the list with both, like the systems that come soon.
-if (/Windows NT/.test(navigator.userAgent)) {
+const own = [
+  [/Windows NT/, "#windows", "Download for Windows"],
+  [/iPhone/, "#iphone", "Get it on the App Store"],
+].find(([system]) => system.test(navigator.userAgent));
+if (own) {
   const first = document.querySelector(".button.main");
-  first.href = document.querySelector("#windows").href;
-  first.textContent = "Download for Windows";
+  first.href = document.querySelector(own[1]).href;
+  first.textContent = own[2];
 }
 
 const video = document.querySelector(".window video");

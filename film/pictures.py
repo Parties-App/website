@@ -15,8 +15,8 @@ WIDTHS = {
     "stream": [800, 1600],
     "room": [728, 1456],
     "chat": [1272],
-    "phone-room": [400, 640],
-    "phone-chat": [400, 640],
+    "iphone-room": [400, 640],
+    "iphone-chat": [400, 640],
 }
 
 media = Path(sys.argv[1])
